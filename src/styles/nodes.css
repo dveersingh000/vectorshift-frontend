@@ -1,0 +1,40 @@
+.base-node {
+  background: #0f172a;
+  border-radius: 10px;
+  border: 1px solid #1e293b;
+  color: #e5e7eb;
+  font-family: Inter, system-ui, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.base-node__header {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid #1e293b;
+  background: #020617;
+  border-radius: 10px 10px 0 0;
+}
+
+.base-node__body {
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.base-node input,
+.base-node select,
+.base-node textarea {
+  width: 100%;
+  margin-top: 4px;
+  background: #020617;
+  color: #e5e7eb;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.base-node label {
+  display: block;
+  margin-bottom: 6px;
+}
