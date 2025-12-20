@@ -9,12 +9,10 @@ export const BaseNode = ({
 }) => {
   return (
     <div className="base-node" style={{ width }}>
-      {/* Header */}
       <div className="base-node__header">
         {title}
       </div>
 
-      {/* Handles */}
       {handles.map((handle) => (
         <Handle
           key={handle.id}
@@ -25,7 +23,6 @@ export const BaseNode = ({
         />
       ))}
 
-      {/* Body */}
       <div className="base-node__body">
         {children}
       </div>

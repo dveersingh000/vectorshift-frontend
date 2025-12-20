@@ -10,6 +10,11 @@ import { InputNode } from './nodes/inputNode';
 import { LLMNode } from './nodes/llmNode';
 import { OutputNode } from './nodes/outputNode';
 import { TextNode } from './nodes/textNode';
+import { NumberNode } from './nodes/numberNode';
+import { ConditionNode } from './nodes/conditionNode';
+import { MergeNode } from './nodes/mergeNode';
+import { DelayNode } from './nodes/delayNode';
+import { TemplateNode } from './nodes/templateNode';
 
 import 'reactflow/dist/style.css';
 
@@ -20,6 +25,11 @@ const nodeTypes = {
   llm: LLMNode,
   customOutput: OutputNode,
   text: TextNode,
+  number: NumberNode,
+  condition: ConditionNode,
+  merge: MergeNode,
+  delay: DelayNode,
+  template: TemplateNode,
 };
 
 const selector = (state) => ({

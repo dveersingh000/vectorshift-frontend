@@ -2,20 +2,23 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { Position } from 'reactflow';
 import { BaseNode } from './BaseNode';
 
-/**
- * Regex to capture {{ variableName }}
- * Valid JS variable names only
- */
 const VARIABLE_REGEX = /\{\{\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\}\}/g;
 
 export const TextNode = ({ id, data }) => {
   const [text, setText] = useState(data?.text || '{{input}}');
-  const [variables, setVariables] = useState([]);
   const textareaRef = useRef(null);
 
-  /* -----------------------------
-     1️⃣ Auto-resize textarea
-  ------------------------------*/
+  // Extract variables
+  const variables = useMemo(() => {
+    const vars = new Set();
+    let match;
+    while ((match = VARIABLE_REGEX.exec(text)) !== null) {
+      vars.add(match[1]);
+    }
+    return Array.from(vars);
+  }, [text]);
+
+  // Auto resize
   useEffect(() => {
     if (!textareaRef.current) return;
     textareaRef.current.style.height = 'auto';
@@ -23,31 +26,13 @@ export const TextNode = ({ id, data }) => {
       textareaRef.current.scrollHeight + 'px';
   }, [text]);
 
-  /* -----------------------------
-     2️⃣ Extract variables
-  ------------------------------*/
-  useEffect(() => {
-    const found = new Set();
-    let match;
-
-    while ((match = VARIABLE_REGEX.exec(text)) !== null) {
-      found.add(match[1]);
-    }
-
-    setVariables([...found]);
-  }, [text]);
-
-  /* -----------------------------
-     3️⃣ Build handles dynamically
-  ------------------------------*/
+  // Build handles 
   const handles = useMemo(() => {
-    const variableHandles = variables.map((variable, index) => ({
+    const inputHandles = variables.map((variable, index) => ({
       type: 'target',
       position: Position.Left,
-      id: `${id}-${variable}`,
-      style: {
-        top: `${30 + index * 20}%`,
-      },
+      id: `${id}-var-${variable}`,
+      style: { top: `${30 + index * 20}%` },
     }));
 
     const outputHandle = {
@@ -56,7 +41,7 @@ export const TextNode = ({ id, data }) => {
       id: `${id}-output`,
     };
 
-    return [...variableHandles, outputHandle];
+    return [...inputHandles, outputHandle];
   }, [variables, id]);
 
   return (
@@ -67,7 +52,6 @@ export const TextNode = ({ id, data }) => {
           ref={textareaRef}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Type text with {{variables}}"
           rows={1}
           style={{ resize: 'none', overflow: 'hidden' }}
         />
